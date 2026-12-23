@@ -1,0 +1,11 @@
+{
+  "id": "MoreFurniture",
+  "name": "More Furniture",
+  "version": "1.0.0",
+  "author": "EvilGnome93",
+  "description": "Adds 29 new buildables in DataCenter Tycoon's exact style: office and lounge furniture, a full breakroom kitchen, full-height glass walls, viewing windows, auto-snapping wall headers, and working auto-opening doors.",
+  "enabled": true,
+  "min_modkit": "0.8.0",
+  "multiplayer": "any",
+  "coop": "testing"
+}

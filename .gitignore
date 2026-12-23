@@ -1,0 +1,6 @@
+config.json
+_dev/
+*.zip
+*.log
+.DS_Store
+Thumbs.db

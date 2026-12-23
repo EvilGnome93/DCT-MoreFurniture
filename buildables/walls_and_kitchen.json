@@ -1,0 +1,225 @@
+{
+    "buildables":  [
+                       {
+                           "id":  "MF_WallHeader1m",
+                           "picture":  "pictures/wall_header_1m.png",
+                           "base":  "GlassPartition",
+                           "name":  "Wall Header 1 m",
+                           "description":  "30 cm wall header that snaps on top of a 1 m Glass Partition flush with 2.5 m walls.",
+                           "price":  35,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_WallHeader1m.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  "model"
+                       },
+                       {
+                           "id":  "MF_WallHeader25cm",
+                           "picture":  "pictures/wall_header_25cm.png",
+                           "base":  "GlassPartition25cm",
+                           "name":  "Wall Header 25 cm",
+                           "description":  "30 cm wall header that snaps on top of a 25 cm Glass Partition.",
+                           "price":  15,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_WallHeader25cm.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  "model"
+                       },
+                       {
+                           "id":  "MF_WallWindow1m",
+                           "picture":  "pictures/wall_window_1m.png",
+                           "base":  "Wall1m",
+                           "name":  "Wall Window 1 m",
+                           "description":  "Full-height 2.5 m default wall with a built-in viewing window.",
+                           "price":  140,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_WallWindow1m.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  "model"
+                       },
+                       {
+                           "id":  "MF_WallWindow2m",
+                           "picture":  "pictures/wall_window_2m.png",
+                           "base":  "Wall2m",
+                           "name":  "Wall Window 2 m",
+                           "description":  "Full-height 2.5 m default wall with a wide panoramic viewing window.",
+                           "price":  260,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_WallWindow2m.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  "model"
+                       },
+                       {
+                           "id":  "MF_KitchenSink",
+                           "picture":  "pictures/kitchen_sink.png",
+                           "base":  "Desk",
+                           "name":  "Kitchen Sink Counter",
+                           "description":  "1 m breakroom sink counter with oak top, stainless basin, and faucet.",
+                           "price":  380,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_KitchenSink.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  {
+                                             "size":  [
+                                                          60,
+                                                          96,
+                                                          90
+                                                      ],
+                                             "center":  [
+                                                            0,
+                                                            0,
+                                                            45
+                                                        ]
+                                         }
+                       },
+                       {
+                           "id":  "MF_KitchenCounter",
+                           "picture":  "pictures/kitchen_counter.png",
+                           "base":  "Desk",
+                           "name":  "Kitchen Counter (Micro)",
+                           "description":  "1 m breakroom counter with stainless steel microwave and cutting board.",
+                           "price":  420,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_KitchenCounter.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  {
+                                             "size":  [
+                                                          60,
+                                                          96,
+                                                          90
+                                                      ],
+                                             "center":  [
+                                                            0,
+                                                            0,
+                                                            45
+                                                        ]
+                                         }
+                       },
+                       {
+                           "id":  "MF_KitchenCounterEmpty",
+                           "picture":  "pictures/kitchen_counter_empty.png",
+                           "base":  "Desk",
+                           "name":  "Kitchen Counter (Empty)",
+                           "description":  "1 m clean empty breakroom counter with oak top, drawer, and cupboards.",
+                           "price":  280,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_KitchenCounterEmpty.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  {
+                                             "size":  [
+                                                          60,
+                                                          96,
+                                                          90
+                                                      ],
+                                             "center":  [
+                                                            0,
+                                                            0,
+                                                            45
+                                                        ]
+                                         }
+                       },
+                       {
+                           "id":  "MF_KitchenCorner",
+                           "picture":  "pictures/kitchen_corner.png",
+                           "base":  "Desk",
+                           "name":  "Kitchen Corner Counter",
+                           "description":  "Seamless L-corner kitchen counter with matching oak top and backsplash.",
+                           "price":  260,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_KitchenCorner.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  {
+                                             "size":  [
+                                                          64,
+                                                          64,
+                                                          90
+                                                      ],
+                                             "center":  [
+                                                            0,
+                                                            0,
+                                                            45
+                                                        ]
+                                         }
+                       },
+                       {
+                           "id":  "MF_KitchenIsland",
+                           "picture":  "pictures/kitchen_island.png",
+                           "base":  "Desk",
+                           "name":  "Kitchen Island",
+                           "description":  "1.6 m breakroom island with overhanging oak bar top for bar stools.",
+                           "price":  550,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_KitchenIsland.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  "model"
+                       },
+                       {
+                           "id":  "MF_BarStool",
+                           "picture":  "pictures/bar_stool.png",
+                           "base":  "Desk",
+                           "name":  "Bar Stool",
+                           "description":  "Modern steel bar stool with DCT-blue cushion for the Kitchen Island.",
+                           "price":  120,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_BarStool.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  "model"
+                       },
+                       {
+                           "id":  "MF_KitchenWallCabinet",
+                           "picture":  "pictures/kitchen_wall_cabinet.png",
+                           "base":  "WallShelf",
+                           "category_of":  "Desk",
+                           "name":  "Kitchen Wall Cabinet",
+                           "description":  "1 m upper kitchen cupboard. Mounts flush onto any wall above counters.",
+                           "price":  210,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_KitchenWallCabinet.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  {
+                                             "size":  [
+                                                          100,
+                                                          25,
+                                                          48
+                                                      ],
+                                             "center":  [
+                                                            0,
+                                                            0,
+                                                            24
+                                                        ]
+                                         }
+                       }
+                   ]
+}

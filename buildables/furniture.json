@@ -1,0 +1,103 @@
+{
+  "buildables": [
+    {
+      "id": "MF_ConferenceTable",
+      "picture": "pictures/conference_table.png",
+      "base": "Desk",
+      "name": "Conference Table",
+      "description": "Large oak conference table with steel frame and cable grommet.",
+      "price": 650,
+      "unlock_level": 1,
+      "model": { "file": "models/SM_MF_ConferenceTable.obj", "up": "z", "scale": 100 },
+      "footprint": "model"
+    },
+    {
+      "id": "MF_Bookshelf",
+      "picture": "pictures/bookshelf.png",
+      "base": "Desk",
+      "name": "Office Bookshelf",
+      "description": "Tall steel and oak shelving unit stocked with binders and storage boxes.",
+      "price": 320,
+      "unlock_level": 1,
+      "model": { "file": "models/SM_MF_Bookshelf.obj", "up": "z", "scale": 100 },
+      "footprint": "model"
+    },
+    {
+      "id": "MF_FilingCabinet",
+      "picture": "pictures/filing_cabinet.png",
+      "base": "Desk",
+      "name": "Filing Cabinet",
+      "description": "Three-drawer metal filing cabinet for office documents.",
+      "price": 180,
+      "unlock_level": 1,
+      "model": { "file": "models/SM_MF_FilingCabinet.obj", "up": "z", "scale": 100 },
+      "footprint": "model"
+    },
+    {
+      "id": "MF_Armchair",
+      "picture": "pictures/armchair.png",
+      "base": "Desk",
+      "name": "Lounge Armchair",
+      "description": "Comfortable single-seat lounge armchair matching the vanilla sofa.",
+      "price": 240,
+      "unlock_level": 1,
+      "model": { "file": "models/SM_MF_Armchair.obj", "up": "z", "scale": 100 },
+      "footprint": "model"
+    },
+    {
+      "id": "MF_CoffeeTable",
+      "picture": "pictures/coffee_table.png",
+      "base": "Desk",
+      "name": "Coffee Table",
+      "description": "Low oak and steel coffee table with folders and a mug.",
+      "price": 160,
+      "unlock_level": 1,
+      "model": { "file": "models/SM_MF_CoffeeTable.obj", "up": "z", "scale": 100 },
+      "footprint": "model"
+    },
+    {
+      "id": "MF_Fridge",
+      "picture": "pictures/fridge.png",
+      "base": "Desk",
+      "name": "Breakroom Fridge",
+      "description": "Two-door stainless steel refrigerator for the breakroom.",
+      "price": 450,
+      "unlock_level": 1,
+      "model": { "file": "models/SM_MF_Fridge.obj", "up": "z", "scale": 100 },
+      "footprint": "model"
+    },
+    {
+      "id": "MF_Lockers",
+      "picture": "pictures/lockers.png",
+      "base": "Desk",
+      "name": "Employee Lockers",
+      "description": "Triple steel employee lockers with ventilation louvers.",
+      "price": 380,
+      "unlock_level": 1,
+      "model": { "file": "models/SM_MF_Lockers.obj", "up": "z", "scale": 100 },
+      "footprint": "model"
+    },
+    {
+      "id": "MF_ReceptionDesk",
+      "picture": "pictures/reception_desk.png",
+      "base": "Desk",
+      "name": "Reception Desk",
+      "description": "Front-office reception counter with dual-height oak top and monitor.",
+      "price": 850,
+      "unlock_level": 1,
+      "model": { "file": "models/SM_MF_ReceptionDesk.obj", "up": "z", "scale": 100 },
+      "footprint": "model"
+    },
+    {
+      "id": "MF_OfficeRug",
+      "picture": "pictures/office_rug.png",
+      "base": "Desk",
+      "name": "Office Rug",
+      "description": "Large blue-and-cream lounge rug. Furniture can be placed on top.",
+      "price": 140,
+      "unlock_level": 1,
+      "model": { "file": "models/SM_MF_OfficeRug.obj", "up": "z", "scale": 100 },
+      "footprint": { "size": [190, 140, 10], "center": [0, 0, 5] }
+    }
+  ]
+}

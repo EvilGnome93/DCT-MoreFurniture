@@ -1,0 +1,10 @@
+{
+  "tweaks": [
+    { "target": "asset:/Game/DCT/Data/DA_Build_GlassPartition.DA_Build_GlassPartition", "set": { "Placement.bSupportsBuilding": true } },
+    { "target": "asset:/Game/DCT/Data/DA_Build_GlassPartition25cm.DA_Build_GlassPartition25cm", "set": { "Placement.bSupportsBuilding": true } },
+    { "target": "asset:/Game/DCT/Data/DA_Build_OfficePartition.DA_Build_OfficePartition", "set": { "Placement.bSupportsBuilding": true } },
+    { "target": "asset:/Game/DCT/Data/DA_Build_OfficePartition25cm.DA_Build_OfficePartition25cm", "set": { "Placement.bSupportsBuilding": true } },
+    { "target": "asset:/Game/DCT/Data/DA_Build_CageFence.DA_Build_CageFence", "set": { "Placement.bSupportsBuilding": true } },
+    { "target": "asset:/Game/DCT/Data/DA_Build_CageFence25cm.DA_Build_CageFence25cm", "set": { "Placement.bSupportsBuilding": true } }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+    "buildables":  [
+                       {
+                           "id":  "MF_DoorSolid",
+                           "picture":  "pictures/door_solid.png",
+                           "base":  "GlassPartition",
+                           "name":  "Office Door (Auto)",
+                           "description":  "Solid office door that fits inside a vanilla Doorway and opens automatically when approached.",
+                           "price":  150,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_DoorSolid.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  {
+                                             "size":  [
+                                                          14,
+                                                          78,
+                                                          214
+                                                      ],
+                                             "center":  [
+                                                            0,
+                                                            0,
+                                                            107
+                                                        ]
+                                         }
+                       },
+                       {
+                           "id":  "MF_DoorGlass",
+                           "picture":  "pictures/door_glass.png",
+                           "base":  "GlassPartition",
+                           "name":  "Glass Office Door (Auto)",
+                           "description":  "Full-glass framed office door that fits inside a vanilla Doorway and opens automatically.",
+                           "price":  220,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_DoorGlass.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  {
+                                             "size":  [
+                                                          14,
+                                                          78,
+                                                          214
+                                                      ],
+                                             "center":  [
+                                                            0,
+                                                            0,
+                                                            107
+                                                        ]
+                                         }
+                       },
+                       {
+                           "id":  "MF_DoorCage",
+                           "picture":  "pictures/door_cage.png",
+                           "base":  "GlassPartition",
+                           "name":  "Cage Security Door (Auto)",
+                           "description":  "Mesh security door that fits inside a vanilla Cage Doorway and opens automatically.",
+                           "price":  200,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_DoorCage.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  {
+                                             "size":  [
+                                                          14,
+                                                          88,
+                                                          210
+                                                      ],
+                                             "center":  [
+                                                            0,
+                                                            0,
+                                                            105
+                                                        ]
+                                         }
+                       },
+                       {
+                           "id":  "MF_DoorGlassDouble",
+                           "picture":  "pictures/door_glass_double.png",
+                           "base":  "GlassPartition",
+                           "name":  "Double Sliding Glass Door",
+                           "description":  "Standalone 2 m automatic sliding glass entrance with motion sensor header.",
+                           "price":  480,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_DoorGlassDouble.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  {
+                                             "size":  [
+                                                          16,
+                                                          198,
+                                                          250
+                                                      ],
+                                             "center":  [
+                                                            0,
+                                                            0,
+                                                            125
+                                                        ]
+                                         }
+                       },
+                       {
+                           "id":  "MF_GlassWall25cm",
+                           "picture":  "pictures/glass_wall_25cm.png",
+                           "base":  "Wall25cm",
+                           "name":  "Glass Wall 25 cm",
+                           "description":  "25 cm full-height 2.5 m glass wall flush with default walls.",
+                           "price":  45,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_GlassWall25cm.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  "model"
+                       },
+                       {
+                           "id":  "MF_GlassWall50cm",
+                           "picture":  "pictures/glass_wall_50cm.png",
+                           "base":  "Wall25cm",
+                           "name":  "Glass Wall 50 cm",
+                           "description":  "50 cm full-height 2.5 m glass wall flush with default walls.",
+                           "price":  80,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_GlassWall50cm.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  "model"
+                       },
+                       {
+                           "id":  "MF_GlassWall1m",
+                           "picture":  "pictures/glass_wall_1m.png",
+                           "base":  "Wall1m",
+                           "name":  "Glass Wall 1 m",
+                           "description":  "1 m full-height 2.5 m glass wall flush with default walls.",
+                           "price":  140,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_GlassWall1m.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  "model"
+                       },
+                       {
+                           "id":  "MF_GlassWall2m",
+                           "picture":  "pictures/glass_wall_2m.png",
+                           "base":  "Wall2m",
+                           "name":  "Glass Wall 2 m",
+                           "description":  "2 m full-height 2.5 m panoramic glass wall with center mullion.",
+                           "price":  260,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_GlassWall2m.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  "model"
+                       },
+                       {
+                           "id":  "MF_GlassWallPost",
+                           "picture":  "pictures/glass_wall_post.png",
+                           "base":  "Wall25cm",
+                           "name":  "Glass Wall Post",
+                           "description":  "2.5 m corner/end aluminum post for full-height glass walls.",
+                           "price":  30,
+                           "unlock_level":  1,
+                           "model":  {
+                                         "file":  "models/SM_MF_GlassWallPost.obj",
+                                         "up":  "z",
+                                         "scale":  100
+                                     },
+                           "footprint":  "model"
+                       }
+                   ]
+}
