@@ -63,9 +63,9 @@
                        {
                            "id":  "MF_KitchenSink",
                            "picture":  "pictures/kitchen_sink.png",
-                           "base":  "Desk",
+                           "base":  "WaterCooler",
                            "name":  "Kitchen Sink Counter",
-                           "description":  "1 m breakroom sink counter with oak top, stainless basin, and faucet.",
+                           "description":  "1 m breakroom sink counter with oak top and faucet. Press E for a glass of water.",
                            "price":  380,
                            "unlock_level":  1,
                            "model":  {
@@ -91,7 +91,7 @@
                            "picture":  "pictures/kitchen_counter.png",
                            "base":  "Desk",
                            "name":  "Kitchen Counter (Micro)",
-                           "description":  "1 m breakroom counter with stainless steel microwave and cutting board.",
+                           "description":  "1 m breakroom counter with stainless steel microwave. Press E to microwave hot popcorn!",
                            "price":  420,
                            "unlock_level":  1,
                            "model":  {
@@ -182,9 +182,9 @@
                        {
                            "id":  "MF_BarStool",
                            "picture":  "pictures/bar_stool.png",
-                           "base":  "Desk",
+                           "base":  "OfficeChair",
                            "name":  "Bar Stool",
-                           "description":  "Modern steel bar stool with DCT-blue cushion for the Kitchen Island.",
+                           "description":  "Modern steel bar stool with DCT-blue cushion. Press E to sit down.",
                            "price":  120,
                            "unlock_level":  1,
                            "model":  {

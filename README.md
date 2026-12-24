@@ -22,13 +22,13 @@ Doors open smoothly as you walk up to them, and work for **players, staff, and S
 - **Wall Headers (1 m & 25 cm):** aim at any vanilla Glass Partition and they snap right on top to close the 30 cm gap flush with 2.5 m walls
 
 ### Breakroom kitchen
-- **Counters:** Sink Counter, Microwave Counter, Empty Counter, and a seamless L-shaped Corner Counter (all sit flush against walls)
+- **Counters:** Sink Counter (press `E` for water), Microwave Counter (press `E` for animated microwave popcorn), Empty Counter, and a seamless L-shaped Corner Counter (all sit flush against walls)
 - **Upper Wall Cabinet:** hangs flush on any wall right above your kitchen counters
-- **Kitchen Island & Bar Stool:** 1.6 m oak-top island with matching stools
-- **Breakroom Fridge:** two-door stainless steel fridge
+- **Kitchen Island & Bar Stool:** 1.6 m oak-top island with matching stools (press `E` to sit)
+- **Breakroom Fridge:** two-door stainless steel fridge (press `E` for a cold soda)
 
 ### Office & lounge furniture
-- **Lounge:** Lounge Armchair (matches the vanilla sofa), Coffee Table, and Office Rug (walkable, and you can place furniture on top)
+- **Lounge:** Lounge Armchair (press `E` to sit, matches the vanilla sofa), Coffee Table, and Office Rug (walkable, and you can place furniture on top)
 - **Office:** Conference Table, Reception Desk, Office Bookshelf, Filing Cabinet, and Employee Lockers
 
 ## Requirements

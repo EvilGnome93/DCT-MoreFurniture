@@ -77,6 +77,32 @@ for id, cfg in pairs(DOOR_CFG) do
   end
 end
 
+-- Load standalone popcorn bucket OBJ for animated Microwave Popcorn
+local popcorn_model = nil
+do
+  local ok, m = pcall(DCT.mesh.load, "models/SM_MF_Popcorn.obj", { up = "z", scale = 100 })
+  if ok then popcorn_model = m end
+end
+
+local SEAT_TRANSFORMS = {
+  MF_Armchair = { x = 17.0, y = 0.0, z = 42.0 },
+  MF_BarStool = { x = 10.0, y = 0.0, z = 72.0 },
+}
+local seat_done = {}
+local micro_state = {} -- actor addr -> { actor, pmc, light, timer, phase }
+local micro_prompt_done = {}
+
+local function apply_seat_offset(actor, id)
+  local st = SEAT_TRANSFORMS[id]
+  if not st then return end
+  pcall(function()
+    local seats = actor.Seats
+    if seats and seats:GetArrayNum() > 0 then
+      seats[1].Translation = { X = st.x, Y = st.y, Z = st.z }
+    end
+  end)
+end
+
 -- State tables (keyed by actor address)
 local glass_done   = {}
 local walk_done    = {}
@@ -305,14 +331,82 @@ DCT.every(500, function()
     end
   end
 
+  for id, _ in pairs(SEAT_TRANSFORMS) do
+    for _, a in ipairs(DCT.placed(id) or {}) do
+      local k = addr_of(a)
+      if k and not seat_done[k] then
+        apply_seat_offset(a, id)
+        seat_done[k] = true
+      end
+    end
+  end
+
   for id, cfg in pairs(DOOR_CFG) do
     for _, a in ipairs(DCT.placed(id) or {}) do
       setup_door(a, id, cfg)
     end
   end
+
+  -- Attach dedicated Microwave Popcorn E-prompt to Kitchen Counter (Micro)
+  for _, mc in ipairs(DCT.placed("MF_KitchenCounter") or {}) do
+    local k = addr_of(mc)
+    if k and not micro_prompt_done[k] then
+      micro_prompt_done[k] = true
+      pcall(function()
+        DCT.prompt(mc, {
+          action = "Microwave",
+          name = "Popcorn",
+          fn = function()
+            local ms = micro_state[k]
+            if not ms and popcorn_model then
+              local pmc = build_leaf_pmc(mc, popcorn_model, { X = -10.0, Y = -28.0, Z = 92.0 })
+              local light = nil
+              local light_cls = DCT.object("/Script/Engine.PointLightComponent")
+              if light_cls then
+                local okL, l = pcall(function()
+                  return mc:AddComponentByClass(light_cls, false, {
+                    Rotation = { X = 0, Y = 0, Z = 0, W = 1 },
+                    Translation = { X = 8.0, Y = 23.0, Z = 105.0 },
+                    Scale3D = { X = 1, Y = 1, Z = 1 },
+                  }, false)
+                end)
+                if okL and l and DCT.valid(l) then
+                  pcall(function()
+                    l:SetLightColor({ R = 1.0, G = 0.65, B = 0.15, A = 1.0 }, true)
+                    l:SetAttenuationRadius(130.0)
+                    l:SetIntensity(1800.0)
+                  end)
+                  light = l
+                end
+              end
+              if pmc then
+                pcall(function() pmc:SetRelativeScale3D({ X = 0.05, Y = 0.05, Z = 0.05 }) end)
+                micro_state[k] = { actor = mc, pmc = pmc, light = light, timer = 0.0, phase = 1 }
+                DCT.toast("Microwaving popcorn...", "info")
+              end
+            elseif ms and ms.phase == 0 then
+              ms.timer = 0.0
+              ms.phase = 1
+              pcall(function() ms.pmc:SetVisibility(true, false) end)
+              if ms.light and DCT.valid(ms.light) then pcall(function() ms.light:SetIntensity(1800.0) end) end
+              DCT.toast("Microwaving popcorn...", "info")
+            elseif ms and ms.phase == 2 then
+              ms.phase = 0
+              ms.timer = 0.0
+              pcall(function()
+                ms.pmc:SetVisibility(false, false)
+                ms.pmc:SetRelativeScale3D({ X = 0.05, Y = 0.05, Z = 0.05 })
+              end)
+              DCT.toast("Yum! Fresh hot popcorn!", "success")
+            end
+          end,
+        })
+      end)
+    end
+  end
 end)
 
--- Smooth 30 ms animation loop for all placed auto-opening doors
+-- Smooth 30 ms animation loop for all placed auto-opening doors and Microwave Popcorn
 local last_t = os.clock()
 local pawn_cache = {}
 local last_pawn_t = 0
@@ -320,7 +414,7 @@ local last_pawn_t = 0
 local function ease(t) return t * t * (3.0 - 2.0 * t) end
 
 DCT.every(30, function()
-  if next(door_state) == nil then return end
+  if next(door_state) == nil and next(micro_state) == nil then return end
   local now = os.clock()
   local dt = math.min(0.1, math.max(0.001, now - last_t))
   last_t = now
@@ -374,15 +468,37 @@ DCT.every(30, function()
       end
     end
   end
+  -- Animate any active Microwave Popcorn buckets (3s spin & puff, then sit hot on counter for 12s)
+  for mk, ms in pairs(micro_state) do
+    if not DCT.valid(ms.actor) or not DCT.valid(ms.pmc) then
+      micro_state[mk] = nil
+    elseif ms.phase == 1 then
+      ms.timer = ms.timer + dt
+      local p = math.min(1.0, math.max(0.05, ms.timer / 3.0))
+      pcall(function()
+        ms.pmc:SetRelativeScale3D({ X = p, Y = p, Z = p })
+        ms.pmc:K2_SetRelativeRotation({ Pitch = 0.0, Yaw = p * 720.0, Roll = 0.0 }, false, {}, false)
+      end)
+      if ms.timer >= 3.0 then
+        ms.phase = 2
+        ms.timer = 0.0
+        if ms.light and DCT.valid(ms.light) then pcall(function() ms.light:SetIntensity(0.0) end) end
+        DCT.toast("Hot microwave popcorn is ready! Press E to eat.", "success")
+      end
+    end
+  end
 end)
 
 -- Reset per-world caches when a save loads
 DCT.on("save_loaded", function()
-  glass_done = {}
-  walk_done  = {}
-  scale_done = {}
-  door_state = {}
-  snap_done  = {}
+  glass_done        = {}
+  walk_done         = {}
+  scale_done        = {}
+  seat_done         = {}
+  door_state        = {}
+  micro_state       = {}
+  micro_prompt_done = {}
+  snap_done         = {}
 end)
 
-DCT.log("More Furniture v1.0.0 loaded (29 buildables, auto-doors, glass walls, kitchen)")
+DCT.log("More Furniture v1.1.0 loaded (29 buildables, usable furniture, microwave popcorn)")
