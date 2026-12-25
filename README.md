@@ -21,8 +21,8 @@ Doors open smoothly as you walk up to them, and work for **players, staff, and S
 - **Viewing Windows:** 1 m and 2 m default-style walls with built-in windows
 - **Wall Headers (1 m & 25 cm):** aim at any vanilla Glass Partition and they snap right on top to close the 30 cm gap flush with 2.5 m walls
 
-### Breakroom kitchen
-- **Counters:** Sink Counter (press `E` for water), Microwave Counter (press `E` for animated microwave popcorn), Empty Counter, and a seamless L-shaped Corner Counter (all sit flush against walls)
+### Interactive breakroom kitchen
+- **Counters:** Sink Counter (press `E` for water), Microwave Counter (press `E` to microwave & eat hot popcorn for a +35% speed boost for 2 minutes), Empty Counter, and a seamless L-shaped Corner Counter (all sit flush against walls)
 - **Upper Wall Cabinet:** hangs flush on any wall right above your kitchen counters
 - **Kitchen Island & Bar Stool:** 1.6 m oak-top island with matching stools (press `E` to sit)
 - **Breakroom Fridge:** two-door stainless steel fridge (press `E` for a cold soda)
@@ -50,8 +50,8 @@ Back up your saves first, as with any mod: `%LOCALAPPDATA%\AITycoon\Saved\SaveGa
 
 ## Good to know
 
-- Purely decorative (no gameplay changes). All 29 items unlock at level 1 in the Decor and Walls tabs.
-- Safe to add to an existing save.
+- All 29 items unlock at level 1 in the Decor and Walls tabs.
+- Safe to add to or update on an existing save.
 - Do not enable this Lua version at the same time as the Steam Workshop version of More Furniture.
 
 ## Problems?

@@ -352,8 +352,9 @@ DCT.every(500, function()
     local k = addr_of(mc)
     if k and not micro_prompt_done[k] then
       micro_prompt_done[k] = true
+      local h = nil
       pcall(function()
-        DCT.prompt(mc, {
+        h = DCT.prompt(mc, {
           action = "Microwave",
           name = "Popcorn",
           fn = function()
@@ -373,7 +374,7 @@ DCT.every(500, function()
                 if okL and l and DCT.valid(l) then
                   pcall(function()
                     l:SetLightColor({ R = 1.0, G = 0.65, B = 0.15, A = 1.0 }, true)
-                    l:SetAttenuationRadius(130.0)
+                    l:SetAttenuationRadius(140.0)
                     l:SetIntensity(1800.0)
                   end)
                   light = l
@@ -381,23 +382,28 @@ DCT.every(500, function()
               end
               if pmc then
                 pcall(function() pmc:SetRelativeScale3D({ X = 0.05, Y = 0.05, Z = 0.05 }) end)
-                micro_state[k] = { actor = mc, pmc = pmc, light = light, timer = 0.0, phase = 1 }
-                DCT.toast("Microwaving popcorn...", "info")
+                micro_state[k] = { actor = mc, pmc = pmc, light = light, handle = h, timer = 0.0, phase = 1 }
+                if h then pcall(function() h.text("Heating...", "Popcorn") end) end
               end
             elseif ms and ms.phase == 0 then
               ms.timer = 0.0
               ms.phase = 1
               pcall(function() ms.pmc:SetVisibility(true, false) end)
               if ms.light and DCT.valid(ms.light) then pcall(function() ms.light:SetIntensity(1800.0) end) end
-              DCT.toast("Microwaving popcorn...", "info")
+              if ms.handle then pcall(function() ms.handle.text("Heating...", "Popcorn") end) end
             elseif ms and ms.phase == 2 then
-              ms.phase = 0
+              ms.phase = 3
               ms.timer = 0.0
+              if ms.handle then pcall(function() ms.handle.text("Eating...", "Hot Popcorn") end) end
               pcall(function()
-                ms.pmc:SetVisibility(false, false)
-                ms.pmc:SetRelativeScale3D({ X = 0.05, Y = 0.05, Z = 0.05 })
+                local pcm = FindFirstOf("PlayerCameraManager")
+                if pcm and DCT.valid(pcm) and DCT.valid(pcm.TransformComponent) then
+                  ms.pmc:K2_AttachToComponent(pcm.TransformComponent, FName("None"), 0, 0, 0, false)
+                  ms.pmc:K2_SetRelativeLocation({ X = 38.0, Y = 18.0, Z = -22.0 }, false, {}, false)
+                  ms.pmc:K2_SetRelativeRotation({ Pitch = 0.0, Yaw = -20.0, Roll = 0.0 }, false, {}, false)
+                  ms.pmc:SetRelativeScale3D({ X = 0.85, Y = 0.85, Z = 0.85 })
+                end
               end)
-              DCT.toast("Yum! Fresh hot popcorn!", "success")
             end
           end,
         })
@@ -483,7 +489,50 @@ DCT.every(30, function()
         ms.phase = 2
         ms.timer = 0.0
         if ms.light and DCT.valid(ms.light) then pcall(function() ms.light:SetIntensity(0.0) end) end
-        DCT.toast("Hot microwave popcorn is ready! Press E to eat.", "success")
+        if ms.handle then pcall(function() ms.handle.text("Eat", "Hot Popcorn") end) end
+      end
+    elseif ms.phase == 3 then
+      ms.timer = ms.timer + dt
+      if ms.timer >= 2.4 then
+        ms.phase = 0
+        ms.timer = 0.0
+        if ms.handle then pcall(function() ms.handle.text("Microwave", "Popcorn") end) end
+        pcall(function()
+          local root = ms.actor:K2_GetRootComponent()
+          if root and DCT.valid(root) then
+            ms.pmc:K2_AttachToComponent(root, FName("None"), 0, 0, 0, false)
+          end
+          ms.pmc:SetVisibility(false, false)
+          ms.pmc:K2_SetRelativeLocation({ X = -10.0, Y = -28.0, Z = 92.0 }, false, {}, false)
+          ms.pmc:K2_SetRelativeRotation({ Pitch = 0.0, Yaw = 0.0, Roll = 0.0 }, false, {}, false)
+          ms.pmc:SetRelativeScale3D({ X = 0.05, Y = 0.05, Z = 0.05 })
+        end)
+        pcall(function()
+          local ch = DCT.find_all("BP_DCT_Character_C")[1]
+          if ch and DCT.valid(ch) and DCT.valid(ch.CharacterMovement) then
+            local mv = ch.CharacterMovement
+            mv.GroundSpeed = 220.0
+            mv.SprintSpeed = 540.0
+            mv.MaxWalkSpeed = 220.0
+            DCT.after(120000, function()
+              pcall(function()
+                if DCT.valid(mv) then
+                  mv.GroundSpeed = 160.0
+                  mv.SprintSpeed = 400.0
+                  mv.MaxWalkSpeed = 160.0
+                end
+              end)
+            end)
+          end
+        end)
+        DCT.toast("Hot popcorn eaten! +35% speed boost for 2 minutes!", "success")
+      else
+        local ep = ms.timer / 2.4
+        local lift = 4.0 * ep * (1.0 - ep)
+        pcall(function()
+          ms.pmc:K2_SetRelativeLocation({ X = 38.0 - 12.0 * lift, Y = 18.0 - 10.0 * lift, Z = -22.0 + 13.0 * lift }, false, {}, false)
+          ms.pmc:K2_SetRelativeRotation({ Pitch = -24.0 * lift, Yaw = -20.0, Roll = -16.0 * lift }, false, {}, false)
+        end)
       end
     end
   end
